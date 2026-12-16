@@ -30,7 +30,10 @@ class _FormScreenState extends State<FormScreen> {
   void initState() {
     super.initState();
     if (_isEdit) {
-      // TODO 9: fill the 4 controllers with the fields of widget.editing!
+      _name.text = widget.editing!.name;
+      _job.text = widget.editing!.job;
+      _phone.text = widget.editing!.phone;
+      _site.text = widget.editing!.site;
     }
   }
 
@@ -59,9 +62,10 @@ class _FormScreenState extends State<FormScreen> {
         );
       } else {
         // ===== Update =====
-        // TODO 10: update the document of widget.editing! with card.toMap(),
-        //          wait for Firestore, then: if (!mounted) return;
-        //          message 'הכרטיס עודכן', and close this screen
+        await CardsDb.cards.doc(widget.editing!.id).update(card.toMap());
+        if (!mounted) return;
+        _showMessage('הכרטיס עודכן');
+        Navigator.pop(context);
       }
     } on FirebaseException catch (e) {
       if (!mounted) return;
